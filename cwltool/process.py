@@ -101,6 +101,7 @@ _logger_validation_warnings.addFilter(LogAsDebugFilter("cwltool.validation_warni
 
 supportedProcessRequirements = [
     "DockerRequirement",
+    "DockerGpuRequirement",
     "SchemaDefRequirement",
     "EnvVarRequirement",
     "ScatterFeatureRequirement",
@@ -1099,7 +1100,7 @@ hints:
                         strict=strict,
                         vocab=self.doc_loader.vocab,
                     )
-                elif r["class"] in ("NetworkAccess", "LoadListingRequirement"):
+                elif r["class"] in ("NetworkAccess", "LoadListingRequirement", "DockerGpuRequirement"):
                     pass
                 else:
                     _logger.info(str(sl.makeError("Unknown hint %s" % (r["class"]))))
