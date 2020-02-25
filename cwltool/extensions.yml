@@ -251,3 +251,17 @@ $graph:
         than 0. Unit is optional and can be `b` (bytes), `k` (kilobytes), `m`
         (megabytes), or `g` (gigabytes). If you omit the unit, the default is
         bytes. If you omit the size entirely, the value is `64m`."
+
+- name: DockerGpuRequirement
+  type: record
+  inVocab: false
+  extends: cwl:ProcessRequirement
+  fields:
+    class:
+      type: string
+      doc: "Always 'DockerGpuRequirement'"
+      jsonldPredicate:
+        "_id": "@type"
+        "_type": "@vocab"
+    dockerGPU:
+      type: boolean
