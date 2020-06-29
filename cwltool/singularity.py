@@ -602,7 +602,8 @@ class SingularityCommandLineJob(ContainerCommandLineJob):
         ]
         if is_apptainer_1_1_or_newer() or is_version_3_10_or_newer():
             runtime.append("--no-eval")
-
+        if getattr(self, 'docker_gpu_flag', False):
+            runtime.append('--nv')
         if singularity_supports_userns():
             runtime.append("--userns")
         else:
