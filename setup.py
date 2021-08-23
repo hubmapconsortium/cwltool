@@ -116,7 +116,7 @@ setup(
         "schema-salad >= 8.1.20210627200047, < 9",
         "mypy-extensions",
         "psutil >= 5.6.6",
-        "prov == 1.5.1",
+        "prov == 2.0.0",
         "bagit >= 1.6.4",
         "typing-extensions",
         "coloredlogs",
