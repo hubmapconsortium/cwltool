@@ -326,6 +326,8 @@ class DockerCommandLineJob(ContainerCommandLineJob):
             runtime = [self.docker_exec, "run", "-i"]
         if runtimeContext.podman:
             runtime.append("--userns=keep-id")
+        if getattr(self, 'docker_gpu_flag', False):
+            runtime.append('--gpus=all')
         self.append_volume(
             runtime, os.path.realpath(self.outdir), self.builder.outdir, writable=True
         )
